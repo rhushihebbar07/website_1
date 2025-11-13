@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Walko — We Walk With Confidence</title>
+<meta name="description" content="Walko — Smart walking stick for the visually impaired." />
+<style>
+  :root{
+    --bg:#071427; --panel:#0b1c34; --card:#0f2740; --text:#eaf6ff; --muted:#9fb5c8;
+    --accent:#ffd166; --accent2:#ff6b35; --radius:12px; --glass:rgba(255,255,255,0.04);
+    --container:1200px;
+  }
+  [data-theme="light"]{
+    --bg:#f6fbff; --panel:#ffffff; --card:#f7fbff; --text:#07121b; --muted:#516376; --glass:rgba(0,0,0,0.06);
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.45}
+  .container{max-width:var(--container);margin:0 auto;padding:18px}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:60;background:linear-gradient(180deg,rgba(2,6,23,0.18),transparent);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,0.02)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:var(--container);margin:0 auto;padding:10px 18px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{width:56px;height:56px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:var(--glass)}
+.brand-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.brand-title{font-weight:800;font-size:18px;margin:0}
+.header-nav{display:flex;gap:12px;align-items:center}
+.header-nav a{color:var(--muted);text-decoration:none;padding:8px;border-radius:8px;font-weight:600}
+.header-nav a:hover{color:var(--text);background:var(--glass)}
+.actions{display:flex;gap:10px;align-items:center}
+.btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#000}
+.btn-ghost{background:transparent;border:1px solid var(--glass);color:var(--muted)}
+.hamburger{display:none;background:transparent;border:0;font-size:22px;cursor:pointer;color:var(--muted)}
+
+/* MOBILE NAV */
+.mobile-nav{display:none;flex-direction:column;gap:10px;padding:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:10px;margin:8px 18px}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 460px;gap:28px;align-items:center;padding:48px 0}
+.super{font-weight:800;color:var(--accent);font-size:13px}
+.headline{font-size:32px;margin:12px 0;font-weight:800}
+.lead{color:var(--muted)}
+.bullets{margin:14px 0 10px 20px;color:var(--muted)}
+.hero-cta{margin-top:18px;display:flex;gap:12px}
+.device{background:linear-gradient(180deg,var(--card),rgba(255,255,255,0.01));padding:12px;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,0.4);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+.device-media{display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
+.hero-img{width:100%;height:320px;object-fit:cover;border-radius:10px;display:block}
+.device-overlay{position:relative;padding-top:12px;display:flex;justify-content:space-between;gap:10px;color:var(--muted)}
+.device-overlay .stat{flex:1;text-align:center}
+.device-overlay .stat strong{display:block;color:var(--text);font-size:16px}
+
+/* GALLERY */
+.gallery-inline{display:flex;gap:10px;margin-top:12px;justify-content:flex-start}
+.thumb{width:104px;height:78px;border-radius:10px;overflow:hidden;display:inline-block;cursor:pointer;border:1px solid rgba(255,255,255,0.03)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* SECTIONS & CARDS */
+section{padding:48px 0;border-top:1px solid rgba(255,255,255,0.02)}
+h2{font-size:26px;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);padding:16px;border-radius:12px;transition:transform .32s,box-shadow .32s}
+.card:hover{transform:translateY(-8px);box-shadow:0 22px 60px rgba(0,0,0,0.35)}
+.contact-grid{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+label{display:block;font-size:13px;color:var(--muted);margin-top:10px}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--glass);background:transparent;color:var(--text);margin-top:6px}
+
+/* LIGHTBOX */
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.88);display:none;align-items:center;justify-content:center;z-index:1200}
+#lightbox img{max-width:92%;max-height:86%;border-radius:10px}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.hero{grid-template-columns:1fr 380px}}
+@media(max-width:880px){
+  nav.header-nav{display:none}
+  .hamburger{display:inline-block}
+  .hero{grid-template-columns:1fr;gap:20px;padding:28px 0}
+  .device{order:2}
+  .mobile-nav{display:flex}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner container" role="banner">
+    <a href="#" class="brand" style="text-decoration:none;color:inherit">
+      <div class="brand-logo" aria-hidden="false">
+        <img id="mainLogo" src="WhatsApp Image 2025-11-13 at 12.30.54_01012967.jpg" alt="Walko logo">
+      </div>
+      <div>
+        <div class="brand-title">Walko</div>
+        <div style="font-size:12px;color:var(--muted)">We Walk With Confidence</div>
+      </div>
+    </a>
+
+    <nav class="header-nav" role="navigation" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#tech">Technology</a>
+      <a href="#impact">Impact</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="actions">
+      <button id="themeToggle" class="btn btn-ghost" aria-pressed="false" title="Toggle theme">🌗</button>
+      <a class="btn btn-primary" href="#contact">Request Demo</a>
+      <button id="hamburger" class="hamburger" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+
+  <!-- MOBILE NAV -->
+  <div id="mobileNav" class="mobile-nav container" style="display:none" aria-hidden="true">
+    <a href="#home" onclick="closeMobile()">Home</a>
+    <a href="#features" onclick="closeMobile()">Features</a>
+    <a href="#tech" onclick="closeMobile()">Technology</a>
+    <a href="#impact" onclick="closeMobile()">Impact</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="container">
+
+  <!-- HERO -->
+  <section id="home" class="hero" aria-label="Hero">
+    <div>
+      <div class="super">Smart mobility • Solar-assisted</div>
+      <h1 class="headline">Walko — Intelligent mobility that gives confidence</h1>
+      <p class="lead">Obstacle detection, vibration guidance, voice navigation and solar-assisted charging — designed for independence and safety.</p>
+
+      <ul class="bullets" aria-hidden="false">
+        <li>Real-time ultrasonic obstacle detection</li>
+        <li>Haptic & voice guidance</li>
+        <li>GPS location & emergency alerts</li>
+        <li>Solar-assisted charging</li>
+      </ul>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#contact">Request Demo</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="device" role="region" aria-label="Walko device preview">
+        <div class="device-media">
+          <img class="hero-img" src="image.png" alt="Walko blind stick hero">
+        </div>
+
+        <div class="device-overlay" aria-hidden="false">
+          <div class="stat"><small>Battery</small><strong id="statBattery">72%</strong></div>
+          <div class="stat"><small>Range</small><strong>4.5 m</strong></div>
+          <div class="stat"><small>Weight</small><strong>420 g</strong></div>
+        </div>
+      </div>
+
+      <div class="gallery-inline" aria-hidden="false" style="margin-top:12px">
+        <button class="thumb" onclick="openLightbox(0)" aria-label="Open image 1">
+          <img src="blind.jpg" alt="Walko stick 1">
+        </button>
+      
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" aria-labelledby="features-heading">
+    <h2 id="features-heading">Key Features</h2>
+    <div class="cards">
+      <div class="card"><h3>Obstacle Detection</h3><p>High-precision ultrasonic sensors detect hazards early.</p></div>
+      <div class="card"><h3>Haptic Alerts</h3><p>Discrete vibrations guide the user safely.</p></div>
+      <div class="card"><h3>GPS & Voice</h3><p>Turn-by-turn voice navigation and emergency location sharing.</p></div>
+      <div class="card"><h3>Solar-Assisted</h3><p>Integrated solar cells extend daily runtime.</p></div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGY -->
+  <section id="tech" aria-labelledby="tech-heading">
+    <h2 id="tech-heading">Technology</h2>
+    <div class="cards">
+      <div class="card"><h3>Hardware</h3><p>Ultrasonic sensors, MCU, Bluetooth, GPS, haptic motor.</p></div>
+      <div class="card"><h3>Design</h3><p>Ergonomic handle, lightweight carbon shaft, rugged base.</p></div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section id="impact" aria-labelledby="impact-heading">
+    <h2 id="impact-heading">Impact</h2>
+    <div class="cards">
+      <div class="card"><h3>Independence</h3><p>Reduces need for constant companionship.</p></div>
+      <div class="card"><h3>Inclusion</h3><p>Partnerships with NGOs and healthcare expand reach.</p></div>
+      <div class="card"><h3>Sustainability</h3><p>Solar reduces charging frequency and carbon footprint.</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Contact & Demo Request</h2>
+    <div class="contact-grid">
+      <form id="contactForm" onsubmit="submitForm(event)" aria-label="Contact form">
+        <label>Full name
+          <input id="name" name="name" required>
+        </label>
+        <label>Email address
+          <input id="email" name="email" type="email" required>
+        </label>
+        <label>Message
+          <textarea id="message" name="message" rows="5"></textarea>
+        </label>
+        <div style="margin-top:12px">
+          <button class="btn btn-primary" type="submit">Send Request</button>
+        </div>
+      </form>
+
+      <aside class="card" style="padding:18px">
+        <h3>Vision Aid Pvt. Ltd.</h3>
+        <p>Empowering mobility with smart, sustainable solutions.</p>
+        <p><strong>Email:</strong> demo@visionaid.example</p>
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" role="dialog" aria-hidden="true" onclick="closeLightbox()"><img id="lbimg" alt="Expanded image"></div>
+
+<script>
+  // Defensive DOM helpers
+  const $ = id => document.getElementById(id);
+  const html = document.documentElement;
+
+  // Theme: restore saved preference
+  try {
+    const saved = localStorage.getItem('walko_theme');
+    if(saved) html.setAttribute('data-theme', saved);
+  } catch(e){ /* ignore storage errors */ }
+
+  const themeToggle = $('themeToggle');
+  if(themeToggle){
+    themeToggle.addEventListener('click', () => {
+      const t = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', t);
+      try { localStorage.setItem('walko_theme', t); } catch(e){}
+      themeToggle.setAttribute('aria-pressed', String(t === 'light'));
+    });
+  }
+
+  // Mobile nav toggling
+  const hamburger = $('hamburger');
+  const mobileNav = $('mobileNav');
+  function closeMobile(){
+    if(mobileNav){ mobileNav.style.display = 'none'; mobileNav.setAttribute('aria-hidden','true'); }
+  }
+  if(hamburger && mobileNav){
+    hamburger.addEventListener('click', () => {
+      const open = mobileNav.style.display === 'flex';
+      mobileNav.style.display = open ? 'none' : 'flex';
+      mobileNav.setAttribute('aria-hidden', String(!open));
+    });
+  }
+
+  // Lightbox safely
+  const gallery = [
+    'assets/images/blindstick_1.jpg',
+    'assets/images/blindstick_2.jpg',
+    'assets/images/blindstick_hero.jpg'
+  ];
+  const lb = $('lightbox');
+  const lbimg = $('lbimg');
+  function openLightbox(i){
+    if(!lb || !lbimg) return;
+    lbimg.src = gallery[i] || '';
+    lb.style.display = 'flex';
+    lb.setAttribute('aria-hidden','false');
+  }
+  function closeLightbox(){
+    if(!lb || !lbimg) return;
+    lb.style.display = 'none';
+    lb.setAttribute('aria-hidden','true');
+    lbimg.src = '';
+  }
+  window.openLightbox = openLightbox;
+  window.closeLightbox = closeLightbox;
+  window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeLightbox(); });
+
+  // Contact form
+  const contactForm = $('contactForm');
+  if(contactForm){
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = ($('name') && $('name').value) || 'Guest';
+      alert(`Thanks ${name}! Your demo request was received.`);
+      try { contactForm.reset(); } catch(e){}
+    });
+  }
+
+  // Animated battery stat (guarded)
+  (function animateBattery(){
+    const el = $('statBattery');
+    if(!el) return;
+    setInterval(()=>{
+      let v = parseInt(el.innerText,10) || 72;
+      v = Math.max(18, v - Math.floor(Math.random()*2));
+      el.innerText = v + '%';
+    }, 3500);
+  })();
+
+  // Smooth anchors (guarded)
+  try {
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',(e)=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+          closeMobile();
+        }
+      });
+    });
+  } catch(e){ /* ignore */ }
+
+  // Ensure images missing don't break (no additional code needed — browser handles onerror if present)
+</script>
+</body>
+</html>
